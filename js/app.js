@@ -1,6 +1,6 @@
 /* Páginas, filtros por género y deslizador antes/después. */
 const $=(s,r=document)=>r.querySelector(s);
-const vista=$("#vista"),nav=$("#generos");
+const vista=$("#vista");
 const GENEROS=["Todos",...new Set(CUENTOS.map(c=>c.genero))];
 const EFECTOS=[["pixel","Pixel"],["dither","Dither"],["ascii","ASCII"]];
 const reducir=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,12 +40,16 @@ function tarjeta(c){
 
 async function home(k){
   const h=el("section","hero");
-  h.append(el("h1",null,"CIEN<br>CUENTOS"),el("p","sub",`${CUENTOS.length} de 100 escritos. Arrastra la barra.`));
+  h.append(el("h1",null,"TINTA Y<br><span class=\"acc\">PÍXEL</span>"),el("p","sub",`${CUENTOS.length} cuentos escritos. Arrastra la barra y mira la calavera en dither.`));
+  vista.replaceChildren(h);
+  const o=await cargaPortada("portadas/calavera.jpg",()=>calaveraGenerada(1100,560),1100,560);
+  if(k!==ruta)return;
+  h.append(creaSlider(o,330));
+  const tipos=el("section","tipos");tipos.append(el("p","tipos-et","/TIPO DE CUENTO"));
+  const nav=document.createElement("nav");nav.id="generos";nav.setAttribute("aria-label","Géneros");tipos.append(nav);
   const g=el("section","rejilla");
   CUENTOS.filter(c=>filtro==="Todos"||c.genero===filtro).forEach(c=>g.append(tarjeta(c)));
-  vista.replaceChildren(h,g);
-  const o=await cargaPortada("portadas/calavera.jpg",()=>calaveraGenerada(1100,560),1100,560);
-  if(k===ruta)h.append(creaSlider(o,330));
+  vista.append(tipos,g);marcaGeneros();
 }
 
 async function cuento(i,k){
@@ -62,6 +66,7 @@ async function cuento(i,k){
 }
 
 function marcaGeneros(){
+  const nav=$("#generos");if(!nav)return;
   nav.replaceChildren(...GENEROS.map(g=>{
     const b=el("button",null,g);b.setAttribute("aria-pressed",g===filtro);
     b.onclick=()=>{filtro=g;if(location.hash.length>1)location.hash="";else enruta()};

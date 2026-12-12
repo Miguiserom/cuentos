@@ -2,13 +2,18 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Space Mono",ui-monospace,monospace}
 a{color:inherit}
-.barra{position:sticky;top:0;z-index:10;display:flex;gap:16px;align-items:center;padding:10px 20px;background:var(--bg);border-bottom:2px solid var(--tx)}
+.barra{position:sticky;top:0;z-index:10;display:flex;gap:16px;align-items:baseline;padding:10px 20px;background:var(--bg);border-bottom:2px solid var(--tx)}
 .logo{font-weight:700;text-decoration:none;letter-spacing:.1em;white-space:nowrap}
+.barra-sub{color:var(--dim);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.acc{color:var(--acc)}
+.tipos{max-width:1100px;margin:0 auto;padding:8px 20px 4px}
+.tipos-et{color:var(--dim);font-size:.75rem;letter-spacing:.2em;margin:0 0 10px}
 #generos{display:flex;gap:8px;overflow-x:auto;padding:4px 6px 8px 2px}
 button{font:inherit;color:var(--tx);background:var(--bg);border:2px solid var(--tx);padding:6px 14px;min-height:44px;text-transform:uppercase;font-size:.8rem;cursor:pointer;white-space:nowrap}
 button[aria-pressed=true]{background:var(--acc);color:#07060c;box-shadow:3px 3px 0 var(--cy)}
 :focus-visible{outline:3px solid var(--cy);outline-offset:3px}
-.hero,.rejilla,.lector{max-width:1100px;margin:0 auto;padding:32px 20px}
+.hero,.rejilla,.lector{max-width:1100px;margin:0 auto;padding:28px 20px 8px}
+.rejilla{padding-top:20px;padding-bottom:32px}
 h1{font:700 clamp(2.6rem,9vw,6rem)/.95 "Space Mono",monospace;margin:0 0 12px;letter-spacing:-.03em}
 .sub{color:var(--dim);margin:0 0 28px}
 .slider{position:relative;border:2px solid var(--tx);box-shadow:8px 8px 0 var(--acc);touch-action:pan-y;user-select:none;overflow:hidden;--p:100}

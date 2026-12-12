@@ -1,6 +1,8 @@
-# Cien cuentos
+# Tinta y píxel
 
 Web estática (HTML + CSS + JS, sin instalar nada). Funciona tal cual en GitHub Pages.
+
+La portada de la home es una calavera estilo dither (`portadas/calavera.jpg`), con deslizador antes/después. Debajo de la portada va la barra de tipos de cuento, y luego la rejilla de cuentos.
 
 ## Estructura
 ```
