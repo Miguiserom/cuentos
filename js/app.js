@@ -1,4 +1,4 @@
-/* Páginas, filtros por género y deslizador antes/después. */
+/* Páginas, filtros por género y deslizador antes/después en las páginas de cada cuento. */
 const $=(s,r=document)=>r.querySelector(s);
 const vista=$("#vista");
 const GENEROS=["Todos",...new Set(CUENTOS.map(c=>c.genero))];
@@ -39,13 +39,14 @@ function tarjeta(c){
 }
 
 async function home(k){
-  const h=el("section","hero");
-  h.append(el("h1",null,"TINTA Y<br><span class=\"acc\">PÍXEL</span>"),el("p","sub",`${CUENTOS.length} cuentos escritos. Arrastra la barra y mira la calavera en dither.`));
-  vista.replaceChildren(h);
+  vista.replaceChildren();
   const o=await cargaPortada("portadas/calavera.jpg",()=>calaveraGenerada(1100,560),1100,560);
   if(k!==ruta)return;
-  h.append(creaSlider(o,330));
-  const tipos=el("section","tipos");tipos.append(el("p","tipos-et","/TIPO DE CUENTO"));
+  const portada=el("div","portada");portada.append(o);vista.append(portada);
+  const h=el("section","hero");
+  h.append(el("h1",null,"MÁQUINA<br><span class=\"acc\">DE CUENTOS</span>"));
+  vista.append(h);
+  const tipos=el("section","tipos");
   const nav=document.createElement("nav");nav.id="generos";nav.setAttribute("aria-label","Géneros");tipos.append(nav);
   const g=el("section","rejilla");
   CUENTOS.filter(c=>filtro==="Todos"||c.genero===filtro).forEach(c=>g.append(tarjeta(c)));
